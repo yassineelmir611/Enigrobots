@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ENIGROBOTS — Where Robotics Meets the Spirit of Pirates</title>
+<style>
+/* Reset */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;background:#050507;color:#e8e6e3;overflow-x:hidden;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+
+/* Background & Vignette */
+.bg {position:fixed;inset:0;z-index:-2;pointer-events:none;background: radial-gradient(ellipse at 20% 10%, rgba(138,44,52,0.12) 0%, transparent 20%), radial-gradient(ellipse at 85% 85%, rgba(217,75,88,0.06) 0%, transparent 18%), linear-gradient(180deg,#030204 0%, #060608 60%)}
+.vignette{position:fixed;inset:0;z-index:-1;box-shadow:inset 0 0 160px rgba(0,0,0,0.7)}
+#particles{position:fixed;inset:0;z-index:-3}
+
+/* Container */
+.container{max-width:1100px;margin:0 auto;padding:28px}
+
+/* Header */
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.logo-wrap{display:flex;align-items:center;gap:14px}
+.logo-wrap img{width:78px;height:78px;object-fit:contain;filter:drop-shadow(0 6px 18px rgba(138,44,52,0.45))}
+.brand{font-weight:800;letter-spacing:2px;font-size:20px;color:#f4e9e3;text-transform:uppercase}
+.nav a{color:#ddd;text-decoration:none;margin-left:18px;font-weight:600}
+.nav a:hover{color:#fff}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:1fr 420px;gap:40px;align-items:center;padding:40px 0}
+.hero-left{display:flex;flex-direction:column;align-items:center;padding-right:20px}
+.kicker{display:inline-block;padding:8px 12px;border-radius:999px;background:rgba(217,75,88,0.10);color:#ffd7d9;font-weight:700;margin-bottom:18px}
+h1{font-size:46px;margin-bottom:12px;text-align:center;text-shadow:0 0 6px #ff4c5b}
+.slogan{font-size:18px;color:#e6dcd9;margin-bottom:22px;text-align:center}
+.cta{display:flex;gap:12px;margin-top:18px;justify-content:center}
+.btn{padding:12px 18px;border-radius:10px;font-weight:700;border:2px solid rgba(217,75,88,0.14);background:transparent;color:#f7eae9;text-decoration:none}
+.btn.primary{background:linear-gradient(180deg,#8a2c34cc,#5f1b1f);box-shadow:0 0 4px #ff4c5b;border:none;transition:0.3s}
+.btn.primary:hover{transform:scale(1.05)}
+
+/* Frame & Neon */
+.frame{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(217,75,88,0.09);padding:22px;border-radius:12px;box-shadow:0 0 8px #ff4c5b}
+
+/* Countdown */
+.countdown{display:flex;flex-direction:column;align-items:center;padding:18px;border-radius:10px;background:linear-gradient(180deg, rgba(138,44,52,0.06), rgba(0,0,0,0.15));min-height:200px;margin-bottom:16px}
+.countdown .date{font-weight:800;color:#ffd9d7;margin-bottom:10px;text-align:center}
+.timer{display:flex;gap:10px;justify-content:center}
+.timebox{background:rgba(0,0,0,0.45);padding:10px 14px;border-radius:8px;min-width:64px;text-align:center;box-shadow:0 0 4px #ff4c5b}
+.timebox .num{font-weight:800;font-size:20px}
+.timebox .lbl{font-size:11px;color:#cfc7c5}
+
+/* Video */
+#videoTitle{font-weight:800;color:#ffd9d7;margin-bottom:8px;text-shadow:0 0 4px #ff4c5b;text-align:center}
+#heroVideo{width:100%;max-width:480px;border-radius:12px;box-shadow:0 0 4px #ff4c5b}
+#playVideoBtn{margin-top:8px;padding:10px 16px;border-radius:8px;background:#8a2c34;color:#fff;border:none;cursor:pointer;box-shadow:0 0 4px #ff4c5b;display:block;margin-left:auto;margin-right:auto}
+
+/* Hero Right */
+.hero-right{display:flex;justify-content:center}
+.hero-right .frame{text-align:center;max-width:300px}
+.hero-right img{width:100%;border-radius:12px;filter:drop-shadow(0 18px 40px rgba(0,0,0,0.7))}
+.hero-right div{margin-top:12px}
+
+/* Sections */
+section{padding:56px 0;border-top:1px solid rgba(255,255,255,0.02)}
+.section-title{display:flex;align-items:center;gap:12px;margin-bottom:18px;justify-content:center}
+.section-title h2{font-size:22px}
+.desc{color:#d9d2cf;max-width:780px;margin-left:auto;margin-right:auto;text-align:center}
+
+/* Competitions */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:20px}
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(0,0,0,0.18));padding:18px;border-radius:12px;border:1px solid rgba(138,44,52,0.06);box-shadow:0 0 4px #ff4c5b}
+.card h3{font-size:16px;margin-bottom:8px}
+.card p{color:#cfc7c5;font-size:14px;text-align:center}
+
+/* Footer */
+footer{padding:32px 0;text-align:center;color:#bfb8b6}
+.socials a{margin:0 8px;color:#e9e1df;text-decoration:none;font-weight:700}
+
+/* Responsive */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;gap:20px}
+  .hero-right{order:-1}
+  .grid{grid-template-columns:1fr}
+  h1{font-size:36px}
+}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="vignette"></div>
+<canvas id="particles"></canvas>
+
+<div class="container">
+<header>
+<div class="logo-wrap">
+<img src="botsg.png" alt="ENIGROBOTS logo" class="logo-hero" />
+<div>
+<div class="brand">ENIGROBOTS</div>
+<div style="font-size:12px;color:#c9bebd">February 1, 2026 — ENIG Gabès, Tunisia</div>
+</div>
+</div>
+<nav class="nav">
+<a href="#about">About</a>
+<a href="#competitions">Competitions</a>
+<a href="#gallery">Gallery</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<main class="hero">
+<div class="hero-left">
+<div class="kicker">ANNOUNCEMENT • ENIGROBOTS 7.0</div>
+<h1>Where Robotics Meets the Spirit of Pirates ⚓</h1>
+<div class="slogan">Join ENIGROBOTS 7.0 on a journey of machines, strategy, and legendary competition.</div>
+<div class="cta">
+<a class="btn primary" href="#competitions">See Competitions</a>
+<a class="btn" href="https://www.facebook.com/ENIGROBOTS" target="_blank">Facebook</a>
+<a class="btn" href="https://www.instagram.com/enigrobots/" target="_blank">Instagram</a>
+</div>
+
+<!-- Countdown -->
+<section class="frame">
+<div class="countdown">
+<div class="date">Event starts on 1st February 2026</div>
+<div id="timer" class="timer"></div>
+<div style="margin-top:12px;color:#d0c7c5;font-size:13px">ENIG Gabès — Tunisia</div>
+</div>
+
+<!-- Video -->
+<div id="videoTitle">LAST EDITION: ENIGROBOTS 6.0</div>
+<video id="heroVideo" src="VidEnigrobots.mp4" type="video/mp4" controls></video>
+<button id="playVideoBtn">Play / Pause</button>
+</section>
+</div>
+
+<div class="hero-right">
+<div class="frame">
+<img src="pirate.png" alt="Slogan Logo" />
+<div style="color:#f3d6d6;font-weight:700">Sail Beyond Limits</div>
+<p style="color:#d3c9c7;font-size:15px">Theme: Pirates of the Caribbean — expect treasure hunts, strategy arenas and a sea of robotic challenge zones.</p>
+</div>
+</div>
+</main>
+
+<section id="about">
+<div class="section-title"><h2>About ENIGROBOTS 7.0</h2><div class="ornament">✦</div></div>
+<p class="desc">ENIGROBOTS blends the ruthless curiosity of robotics with the adventurous lore of pirates. This year, we summon teams to build, battle and navigate — from coastal arenas to autonomous oceans. Expect workshops, showcases and fierce competitions for all levels.</p>
+</section>
+
+<section id="competitions">
+<div class="section-title"><h2>Competitions</h2><div class="ornament">⚓</div></div>
+<div class="grid">
+<div class="card"><img src="junior.png" alt="Junior" style="width:100%;border-radius:10px;margin-bottom:10px"><h3>Junior</h3><p>Beginner-friendly track for schools and newcomers. Focus on creativity and basic robot missions.</p></div>
+<div class="card"><img src="autonome.png" alt="Autonomous" style="width:100%;border-radius:10px;margin-bottom:10px"><h3>Autonomous</h3><p>Fully autonomous challenges — navigation, obstacle avoidance, and mission completion without human control.</p></div>
+<div class="card"><img src="tt1.png" alt="All Terrain" style="width:100%;border-radius:10px;margin-bottom:10px"><h3>All Terrain</h3><p>Rugged terrain challenges with rough surfaces, ramps and unpredictable obstacles — engineer for endurance.</p></div>
+<div class="card"><img src="death.png" alt="Death" style="width:100%;border-radius:10px;margin-bottom:10px"><h3>Death</h3><p>High-intensity arena with aggressive rules and head-to-head eliminations. For experienced teams seeking glory.</p></div>
+</div>
+</section>
+
+<section id="gallery">
+<div class="section-title"><h2>Gallery</h2><div class="ornament">✺</div></div>
+<p class="desc">Photos and videos will be uploaded soon — until then, prepare your crew and craft your vessel. If you have media, contact the team!</p>
+</section>
+
+<section id="contact">
+<div class="section-title"><h2>Contact & Social</h2><div class="ornament">✦</div></div>
+<p class="desc">Questions? Partnerships? Volunteer? Reach out via our Facebook or Instagram pages listed below.</p>
+<div style="margin-top:14px" class="socials">
+<a href="https://www.facebook.com/ENIGROBOTS" target="_blank">Facebook</a> •
+<a href="https://www.instagram.com/enigrobots/" target="_blank">Instagram</a>
+</div>
+</section>
+
+<footer>
+<div>© ENIGROBOTS 2026 — ENIG Gabès</div>
+<div style="margin-top:8px;font-size:13px">Theme: Pirates of the Caribbean • Built for adventurers and engineers</div>
+</footer>
+</div>
+
+<script>
+// Countdown
+const target = new Date('2026-02-01T09:00:00');
+function updateTimer(){
+  const now = new Date();
+  const diff = target - now;
+  const el = document.getElementById('timer');
+  if(diff<=0){ el.innerHTML = '<div style="color:#ffd7d7;font-weight:800">The event has started!</div>'; return }
+  const days = Math.floor(diff/86400000);
+  const hrs = Math.floor((diff%86400000)/3600000);
+  const mins = Math.floor((diff%3600000)/60000);
+  const secs = Math.floor((diff%60000)/1000);
+  el.innerHTML = `
+    <div class="timebox"><div class="num">${String(days).padStart(2,'0')}</div><div class="lbl">Days</div></div>
+    <div class="timebox"><div class="num">${String(hrs).padStart(2,'0')}</div><div class="lbl">Hours</div></div>
+    <div class="timebox"><div class="num">${String(mins).padStart(2,'0')}</div><div class="lbl">Minutes</div></div>
+    <div class="timebox"><div class="num">${String(secs).padStart(2,'0')}</div><div class="lbl">Seconds</div></div>
+  `;
+}
+updateTimer(); setInterval(updateTimer,1000);
+
+// Particles
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+let W,H,particles=[];
+function resize(){W=canvas.width=innerWidth;H=canvas.height=innerHeight}
+window.addEventListener('resize',resize);resize();
+function rand(min,max){return Math.random()*(max-min)+min}
+for(let i=0;i<100;i++) particles.push({x:rand(0,W),y:rand(0,H),r:rand(0.6,2.6),vx:rand(-0.15,0.15),vy:rand(-0.05,0.2),alpha:rand(0.06,0.28)});
+function draw(){ctx.clearRect(0,0,W,H);for(let p of particles){p.x+=p.vx;p.y+=p.vy;p.alpha+=Math.random()*0.006-0.003;if(p.y>H){p.y=0;p.x=rand(0,W)};ctx.beginPath();ctx.fillStyle='rgba(217,75,88,'+p.alpha+')';ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill()}};
+function anim(){draw();requestAnimationFrame(anim)}anim();
+
+// Video Play/Pause
+const video = document.getElementById('heroVideo');
+document.getElementById('playVideoBtn').addEventListener('click',()=>{video.paused?video.play():video.pause()});
+</script>
+</body>
+</html>
